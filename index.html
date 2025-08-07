@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MetalCow Robotics • Part Sport, Part Technology, 100% Awesome</title>
+    <meta name="description" content="FIRST Robotics team providing McLean County students hands-on STEM education since 2011.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(55, 65, 81, 1);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            color: #A4D65E;
+            font-weight: bold;
+            font-size: 1.25rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #A4D65E;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            transform: scale(1.1);
+            filter: brightness(1.25);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #A4D65E;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .mobile-menu {
+            display: none;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(12px);
+            padding: 1rem;
+        }
+
+        .mobile-menu a {
+            display: block;
+            color: #A4D65E;
+            text-decoration: none;
+            padding: 0.75rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: -1;
+        }
+
+        .hero-content {
+            z-index: 1;
+            padding: 2rem;
+        }
+
+        .hero-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #A4D65E;
+            font-family: 'Poppins', sans-serif;
+            animation: typewriter-breathe 4s ease-in-out infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            animation: fade-in-up 1s ease-out 0.5s both;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #A4D65E;
+            color: #000;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(164, 214, 94, 0.5);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-alt {
+            background: rgba(17, 24, 39, 0.3);
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #A4D65E;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #A4D65E;
+            padding-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 4rem;
+            margin-top: 5rem;
+        }
+
+        /* Statistics Cards */
+        .stat-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(31, 41, 55, 0.9) 0%, rgba(17, 24, 39, 0.9) 100%);
+            backdrop-filter: blur(4px);
+            padding: 3rem;
+            border-radius: 1.5rem;
+            border: 1px solid rgba(164, 214, 94, 0.2);
+            text-align: center;
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.5s ease;
+        }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+            border-color: rgba(164, 214, 94, 0.5);
+            box-shadow: 0 25px 50px rgba(164, 214, 94, 0.2);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(164, 214, 94, 0.2) 0%, rgba(164, 214, 94, 0.05) 100%);
+            border-radius: 1.5rem;
+            filter: blur(20px);
+            z-index: -1;
+            transition: filter 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            filter: blur(32px);
+        }
+
+        .stat-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(164, 214, 94, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            transition: background 0.3s ease;
+        }
+
+        .stat-card:hover .stat-icon {
+            background: rgba(164, 214, 94, 0.2);
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #A4D65E 0%, #8BC34A 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.9);
+            font-family: 'Poppins', sans-serif;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-desc {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(31, 41, 55, 0.5);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(55, 65, 81, 1);
+            transition: all 0.5s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(164, 214, 94, 0.5);
+            box-shadow: 0 10px 25px rgba(164, 214, 94, 0.2);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Gallery */
+        .gallery {
+            overflow: hidden;
+            border-radius: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-scroll {
+            display: flex;
+            gap: 1.5rem;
+            animation: scroll 20s linear infinite;
+        }
+
+        .gallery-item {
+            flex-shrink: 0;
+            width: 320px;
+            height: 240px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0.5rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            color: #A4D65E;
+            padding: 0.75rem;
+            border: 1px solid rgba(164, 214, 94, 0.3);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-link:hover {
+            transform: scale(1.25);
+            border-color: #A4D65E;
+            box-shadow: 0 10px 25px rgba(164, 214, 94, 0.5);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(55, 65, 81, 1);
+            text-align: center;
+        }
+
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.875rem;
+        }
+
+        /* Animations */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes typewriter-breathe {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .grid-4 {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .stat-card {
+                padding: 2rem;
+                min-height: 240px;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.125rem;
+            }
+
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">MetalCow</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#tracks">Tracks</a></li>
+                <li><a href="#robots">Our Robots</a></li>
+                <li><a href="#spotlights">Spotlights</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#news">News</a></li>
+                <li><a href="#sponsors">Sponsors</a></li>
+            </ul>
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#about" onclick="closeMobileMenu()">About</a>
+            <a href="#tracks" onclick="closeMobileMenu()">Tracks</a>
+            <a href="#robots" onclick="closeMobileMenu()">Our Robots</a>
+            <a href="#spotlights" onclick="closeMobileMenu()">Spotlights</a>
+            <a href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+            <a href="#news" onclick="closeMobileMenu()">News</a>
+            <a href="#sponsors" onclick="closeMobileMenu()">Sponsors</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="images/hero-background.png" alt="MetalCow Engineering Workshop" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-header">
+                <img src="images/metalcow-logo.png" alt="MetalCow Robotics Logo" class="hero-logo">
+                <h1 class="hero-title">MetalCow Robotics</h1>
+            </div>
+            <p class="hero-subtitle">Part Sport, Part Technology, 100% Awesome</p>
+            <a href="#join-us" class="btn">Join Today</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in">About</h2>
+            <div class="grid grid-2 fade-in">
+                <div>
+                    <p style="font-size: 1.125rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 2rem; line-height: 1.6;">
+                        MetalCow Robotics is a competitive FIRST Robotics team dedicated to inspiring innovation, fostering
+                        teamwork, and building the next generation of STEM leaders. Our mission combines cutting-edge technology
+                        with creative problem-solving to compete at the highest levels while making a positive impact in our
+                        community.
+                    </p>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSedCgNjB7VPQRk_oeDW1iqdA8rIv1jUmj9c4O9r0kRORkeq_w/viewform?usp=dialog" target="_blank" class="btn">
+                        Join as Student
+                    </a>
+                </div>
+                <div>
+                    <img src="images/team-photo-large.png" alt="MetalCow Robotics Team 2025" style="width: 100%; border-radius: 0.5rem; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="grid grid-4 fade-in">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="40" height="40" fill="#A4D65E" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                        </svg>
+                    </div>
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">Robots</div>
+                    <div class="stat-desc">Completed</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="40" height="40" fill="#A4D65E" viewBox="0 0 24 24">
+                            <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zm4 18v-6h2.5l-2.54-7.63A1.5 1.5 0 0 0 18.54 8H16c-.8 0-1.54.37-2.01.99L12 11.9l-1.99-2.91A2.5 2.5 0 0 0 8 8H5.46c-.8 0-1.51.55-1.42 1.37L6.5 16H9v6h2v-6h2v6h2z" />
+                        </svg>
+                    </div>
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Kids</div>
+                    <div class="stat-desc">Inspired</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="40" height="40" fill="#A4D65E" viewBox="0 0 24 24">
+                            <path d="M7 4V2C7 1.45 7.45 1 8 1s1 .45 1 1v2h6V2c0-.55.45-1 1-1s1 .45 1 1v2h1c1.1 0 2 .9 2 2v14c0 1.1-.9 2-2 2H6c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2h1zm0 4v2h10V8H7zm0 4v2h10v-2H7z" />
+                        </svg>
+                    </div>
+                    <div class="stat-number">3:1</div>
+                    <div class="stat-label">Ratio</div>
+                    <div class="stat-desc">Student to Mentor</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="40" height="40" fill="#A4D65E" viewBox="0 0 24 24">
+                            <path d="M18.6 6.62c-1.44 0-2.8.56-3.77 1.53L12 10.66 10.48 12h.01L7.8 14.39c-.64.64-1.49.99-2.4.99-1.87 0-3.39-1.51-3.39-3.38S3.53 8.62 5.4 8.62c.91 0 1.76.35 2.44 1.03l1.13 1 1.51-1.34L9.22 8.2A5.37 5.37 0 0 0 5.4 6.62C2.42 6.62 0 9.04 0 12s2.42 5.38 5.4 5.38c1.44 0 2.8-.56 3.77-1.53l2.83-2.5.01-.01L13.52 12h-.01l2.69-2.39c.64-.64 1.49-.99 2.4-.99 1.87 0 3.39 1.51 3.39 3.38s-1.52 3.38-3.39 3.38c-.9 0-1.76-.35-2.44-1.03l-1.14-1.01-1.51 1.34 1.27 1.12a5.386 5.386 0 0 0 3.82 1.58c2.98 0 5.4-2.41 5.4-5.38s-2.42-5.38-5.4-5.38z" />
+                        </svg>
+                    </div>
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Careers</div>
+                    <div class="stat-desc">Opportunities</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracks Section -->
+    <section id="tracks" class="section-alt">
+        <div class="container">
+            <h2 class="section-title fade-in">Tracks</h2>
+            <div class="grid grid-3 fade-in">
+                <div class="card">
+                    <h3>Business & Marketing</h3>
+                    <p>Strategic planning, sponsor relations, and community outreach to support our mission.</p>
+                </div>
+                <div class="card">
+                    <h3>Design & Manufacturing</h3>
+                    <p>CAD design, prototyping, and precision manufacturing of competition-ready robots.</p>
+                </div>
+                <div class="card">
+                    <h3>Code & Electrical</h3>
+                    <p>Programming autonomous systems and designing electrical architectures for peak performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Robots Section -->
+    <section id="robots">
+        <div class="container">
+            <h2 class="section-title fade-in">Our Robots</h2>
+            <div class="grid grid-2 fade-in">
+                <div>
+                    <h3 style="font-size: 2rem; font-weight: bold; color: #fff; margin-bottom: 1rem; font-family: 'Poppins', sans-serif;">
+                        Meet "Nikola" - Our 2025 Champion
+                    </h3>
+                    <p style="font-size: 1.125rem; color: rgba(255, 255, 255, 0.9); line-height: 1.6;">
+                        Each year, our team designs and builds a new robot to compete in the FIRST Robotics Competition. Our
+                        2025 robot, "Nikola," features advanced autonomous capabilities, precision control systems, and
+                        innovative mechanical solutions that helped us achieve success at regional competitions. Through the
+                        robot-building process, students gain hands-on experience with real-world engineering challenges and
+                        develop technical skills that prepare them for future careers in STEM fields.
+                    </p>
+                </div>
+                <div>
+                    <img src="images/robot-nikola.png" alt="Nikola - 2025 Robot" style="width: 100%; border-radius: 0.5rem; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spotlights Section -->
+    <section id="spotlights" class="section-alt">
+        <div class="container">
+            <h2 class="section-title fade-in">Spotlights</h2>
+            <div class="grid grid-2 fade-in">
+                <div>
+                    <p style="font-size: 1.125rem; color: rgba(255, 255, 255, 0.9); line-height: 1.6;">
+                        Our team members and mentors are the heart of MetalCow Robotics. From students discovering their passion
+                        for STEM to experienced mentors sharing their expertise, every individual contributes to our culture of
+                        innovation, collaboration, and excellence. Together, we're building more than robots – we're building
+                        futures.
+                    </p>
+                </div>
+                <div>
+                    <img src="images/team-photo-small.png" alt="MetalCow Team Members at Competition" style="width: 100%; border-radius: 0.5rem; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25); transition: transform 0.5s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2 class="section-title fade-in">Gallery</h2>
+            <div class="gallery fade-in">
+                <div class="gallery-scroll">
+                    <div class="gallery-item">
+                        <img src="images/gallery-1.jpeg" alt="MetalCow mentors with award at competition">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/gallery-2.png" alt="Students with robot project">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/gallery-3.jpeg" alt="Competition pit setup with team banner">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/gallery-4.jpeg" alt="MetalCow robot in workshop">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/gallery-5.jpeg" alt="Team competing in arena">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/gallery-6.jpeg" alt="Team supporters with 4213 signs">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/gallery-7.png" alt="MetalCow mascot with team">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="section-alt">
+        <div class="container">
+            <h2 class="section-title fade-in">News</h2>
+            <div class="grid grid-2 fade-in">
+                <div class="card">
+                    <h3>2025 Competition Results</h3>
+                    <div style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
+                        <p><strong>Central Missouri Regional:</strong></p>
+                        <p>Quarterfinalists, Ranked 13th out of 36 teams. Selected as first pick by captain 1736 Robot Casserole along with 3184 Blaze Robotics.</p>
+                        <p><strong>Central Illinois Regional:</strong></p>
+                        <p>Semi Finalists, Ranked 13th out of 35 teams. Selected as first pick by captain 3488 Eagle Army along with 10435 team IRS.</p>
+                        <p><strong>Awards & Recognition:</strong></p>
+                        <p>Won the Team Spirit Award</p>
+                        <p>Our mentor Chris Tabor won the Woodie Flowers Award</p>
+                        <p>Our student Ansh Gupta won the Woodie Flowers Award</p>
+                    </div>
+                    <span style="color: #A4D65E; font-size: 0.875rem; font-weight: 600;">April 2025</span>
+                </div>
+                <div class="card">
+                    <h3>MetalCow Advances to World Championship</h3>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 1rem;">
+                        After an outstanding performance at the Midwest Regional, our team has qualified for the FIRST Robotics
+                        World Championship in Houston!
+                    </p>
+                    <span style="color: #A4D65E; font-size: 0.875rem; font-weight: 600;">April 19, 2023</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sponsors Section -->
+    <section id="sponsors">
+        <div class="container">
+            <h2 class="section-title fade-in">Sponsors</h2>
+            <p style="font-size: 1.125rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 3rem; text-align: center; line-height: 1.6; max-width: 800px; margin-left: auto; margin-right: auto;" class="fade-in">
+                Our sponsors are essential partners in our mission to inspire the next generation of STEM leaders. Their
+                support enables us to compete at the highest levels, access cutting-edge technology, and provide
+                transformative experiences for our students.
+            </p>
+            <div style="margin-bottom: 3rem; display: flex; justify-content: center;" class="fade-in">
+                <div style="background: rgba(31, 41, 55, 0.3); padding: 2rem; border-radius: 0.5rem; border: 1px solid rgba(55, 65, 81, 1); transition: border-color 0.3s ease;" onmouseover="this.style.borderColor='rgba(164, 214, 94, 0.5)'" onmouseout="this.style.borderColor='rgba(55, 65, 81, 1)'">
+                    <img src="images/sponsors-logos.png" alt="MetalCow Robotics Sponsors" style="opacity: 0.9; transition: opacity 0.3s ease; width: 100%; height: auto; object-fit: contain;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.9'">
+                </div>
+            </div>
+            <div style="text-align: center;" class="fade-in">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdxtexlcfXeOxVwMQ53jR3pln3fadYKM54ARbawsLN8B0K2UA/viewform?usp=dialog" target="_blank" class="btn">
+                    Become a Sponsor
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Us Section -->
+    <section id="join-us" class="section-alt">
+        <div class="container">
+            <h2 class="section-title fade-in">Join Us</h2>
+            <p style="font-size: 1.125rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 3rem; text-align: center; line-height: 1.6; max-width: 800px; margin-left: auto; margin-right: auto;" class="fade-in">
+                Ready to be part of something extraordinary? Whether you're a student eager to explore STEM or a mentor
+                ready to share your expertise, MetalCow Robotics welcomes you to join our innovative community.
+            </p>
+            <div style="display: flex; flex-direction: column; gap: 1.5rem; justify-content: center; align-items: center;" class="fade-in">
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSedCgNjB7VPQRk_oeDW1iqdA8rIv1jUmj9c4O9r0kRORkeq_w/viewform?usp=dialog" target="_blank" class="btn" style="font-size: 1.125rem;">
+                    Student Registration
+                </a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSdPj_19Nap_OHxrNhTFspKf9nBdlV2DCoY-kFO07bfMHtrfkg/viewform?usp=dialog" target="_blank" style="background: transparent; border: 2px solid #fff; color: #fff; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: bold; font-family: 'Poppins', sans-serif; transition: all 0.3s ease; font-size: 1.125rem;" onmouseover="this.style.background='#fff'; this.style.color='#000'; this.style.transform='scale(1.05)'" onmouseout="this.style.background='transparent'; this.style.color='#fff'; this.style.transform='scale(1)'">
+                    Mentor Registration
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Social Section -->
+    <section>
+        <div class="container">
+            <h2 style="font-size: 2.5rem; font-weight: bold; color: #fff; margin-bottom: 3rem; text-align: center; font-family: 'Poppins', sans-serif;" class="fade-in">Follow Us</h2>
+            <div class="social-links fade-in">
+                <a href="https://www.instagram.com/metalcowrobotics/#" target="_blank" class="social-link" aria-label="Instagram">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                </a>
+                <a href="https://www.facebook.com/MetalCowRobotics" target="_blank" class="social-link" aria-label="Facebook">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                </a>
+                <a href="https://www.linkedin.com/company/metalcow-robotics---team-4213---first-robotics/posts/?feedView=all" target="_blank" class="social-link" aria-label="LinkedIn">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                    </svg>
+                </a>
+                <a href="https://x.com/metalcow4213" target="_blank" class="social-link" aria-label="Twitter">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                    </svg>
+                </a>
+                <a href="https://www.youtube.com/user/TeamMetalCow" target="_blank" class="social-link" aria-label="YouTube">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/MetalCowRobotics" target="_blank" class="social-link" aria-label="GitHub">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                </a>
+                <a href="https://metalcowrobotics.myspreadshop.com/" target="_blank" class="social-link" aria-label="Shop">
+                    <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.293 2.293c-.63.63-.184 1.707.707 1.707H19M7 13v4a2 2 0 002 2h8a2 2 0 002-2v-4m-8 6a2 2 0 11-4 0 2 2 0 014 0zm8 0a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">© 2025 MetalCow Robotics. All rights reserved.</p>
+            <p class="footer-tagline">Part Sport, Part Technology, 100% Awesome</p>
+        </div>
+    </footer>
+
+    <!-- Contact Information -->
+    <section style="background: rgba(17, 24, 39, 1); padding: 5rem 0; border-top: 1px solid rgba(55, 65, 81, 1);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <p style="font-size: 1.125rem; color: rgba(255, 255, 255, 0.9); line-height: 1.6; max-width: 800px; margin: 0 auto;">
+                    MetalCow Robotics has been providing McLean County students a hands-on STEM education and career readiness
+                    experience since 2011. A 4-H SPIN Club which competes in FIRST Robotics Competition, MetalCow Robotics is
+                    part of a 501(c)(3) non-profit organization.
+                </p>
+                <div style="width: 128px; height: 4px; background: #A4D65E; margin: 2rem auto;"></div>
+            </div>
+
+            <h2 style="font-size: 3rem; font-weight: bold; color: #A4D65E; margin-bottom: 4rem; text-align: center; font-family: 'Poppins', sans-serif;">
+                Contact Us
+            </h2>
+
+            <div style="max-width: 672px; margin: 0 auto;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h3 style="font-size: 2rem; font-weight: bold; color: #fff; margin-bottom: 2rem; font-family: 'Poppins', sans-serif;">
+                        Address
+                    </h3>
+                    <div style="color: rgba(255, 255, 255, 0.8); font-size: 1.125rem;">
+                        <p>University of Illinois Extension</p>
+                        <p>1615 Commerce Parkway</p>
+                        <p>Bloomington, Illinois</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-bottom: 4rem;">
+                    <h3 style="font-size: 2rem; font-weight: bold; color: #fff; margin-bottom: 2rem; font-family: 'Poppins', sans-serif;">
+                        Contact Information
+                    </h3>
+                    <div style="font-size: 1.125rem;">
+                        <p style="margin-bottom: 1rem;">
+                            <span style="color: #A4D65E; font-weight: bold;">Phone:</span>
+                            <span style="color: rgba(255, 255, 255, 0.8);">+1 (309) 663-8306</span>
+                        </p>
+                        <p style="margin-bottom: 1rem;">
+                            <span style="color: #A4D65E; font-weight: bold;">Email:</span>
+                            <span style="color: rgba(255, 255, 255, 0.8);">info@metalcowrobotics.com</span>
+                        </p>
+                        <p>
+                            <span style="color: #A4D65E; font-weight: bold;">Fax:</span>
+                            <span style="color: rgba(255, 255, 255, 0.8);">+1 (309) 663-8270</span>
+                        </p>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile menu functionality
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const btn = document.querySelector('.mobile-menu-btn');
+            
+            if (mobileMenu.style.display === 'block') {
+                mobileMenu.style.display = 'none';
+                btn.innerHTML = '☰';
+            } else {
+                mobileMenu.style.display = 'block';
+                btn.innerHTML = '✕';
+            }
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const btn = document.querySelector('.mobile-menu-btn');
+            mobileMenu.style.display = 'none';
+            btn.innerHTML = '☰';
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Auto-hide navigation on scroll
+        let lastScrollTop = 0;
+        const nav = document.querySelector('nav');
+
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body>
+</html>

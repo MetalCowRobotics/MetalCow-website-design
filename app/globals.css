@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 1s ease-out 0.5s both;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-scroll {
+  animation: scroll 20s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a4d65e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8bc34a;
+}
+
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #a4d65e;
+  }
+}
+
+.animate-typewriter {
+  overflow: hidden;
+  border-right: 3px solid #a4d65e;
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typewriter 3s steps(40, end), blink 0.75s step-end infinite;
+}
+
+@keyframes typewriter-breathe {
+  0% {
+    width: 0;
+    transform: scale(1);
+  }
+  15% {
+    width: 100%;
+    transform: scale(1);
+  }
+  50% {
+    width: 100%;
+    transform: scale(1.05);
+  }
+  100% {
+    width: 100%;
+    transform: scale(1);
+  }
+}
+
+.animate-typewriter-breathe {
+  overflow: hidden;
+  border-right: 3px solid #a4d65e;
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typewriter-breathe 4s ease-in-out infinite, blink 0.75s step-end infinite;
+}
